@@ -14,3 +14,42 @@ Bli komfortabel med å bruke Git.
 Bli enige om hva vi vil lage i prosjektet.
 Lage outline av prosjektet og begynne å jobbe.
 Fordele oppgaver til neste uke basert på kompetanse og interesse.
+
+Gjort på fredag 12/9: alle er kommet inn på git og vi har fått opp et skjellet for prosjektet.
+Fordelt oppgaver til onsdag neste uke:
+Kristine fikser HTML.
+Elisabeth og Danish tar TypeScript og React.
+Anna tar rest API.
+Til fredag neste uke tar Elisabeth med snacks.
+
+Her er tenkt oppsett til nettsiden: 
+Førsteinntrykk (når siden lastes)
+Toppmeny:
+Øverst ser du en header med tittelen “Boligpris Heatmap”.
+På desktop ser du en sorterings- og filtreringsmeny rett i headeren.
+På mobil er det en hamburgermeny (☰) du kan trykke på for å åpne valgene.
+
+Hovedinnhold:
+Du ser ett område om gangen presentert midt på siden:
+Regionens navn (for eksempel “Oslo”)
+
+Pris per kvadratmeter
+En knapp for å legge til eller fjerne fra favoritter (stjerneikon eller hjerte)
+
+Navigasjon:
+Under kortet har du piler (“forrige / neste”) slik at du kan bla mellom regionene én og én.
+Du har også en “hopper” (for eksempel en liten dropdown eller liste) for å velge en spesifikk region direkte.
+
+Når du gjør valg
+Hvis du endrer sortering (stigende eller synkende pris), så byttes rekkefølgen på regionene du blar gjennom.
+Hvis du filtrerer (for eksempel bare områder med pris under 60 000 kr/m²), så forsvinner de andre fra listen.
+Disse valgene huskes automatisk, så hvis du laster siden på nytt, ser du fortsatt samme sortering og filter.
+
+Favoritter
+Hvis du trykker på favoritt-knappen på en region, lagres det i nettleseren.
+Favoritter får en visuell markering (gul stjerne eller egen farge på kortet).
+Du kan filtrere slik at du ser bare favoritter hvis du ønsker det.
+
+Responsivt design
+På desktop vises alt bredt og ryddig: menyen på toppen, kortet i midten, navigasjon under.
+På mobil blir kortet nesten full bredde, menyen skjules bak hamburgermenyen, og navigasjonspilene blir store og lette å trykke på.
