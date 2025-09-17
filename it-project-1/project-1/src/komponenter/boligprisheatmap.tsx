@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react'; // React + hooks
 import type { RegionData } from './types'; // Importér kun type når det brukes kun til typing
-import { fetchRegionData } from './fetch'; // Henter data fra API
+import { fetchRegionData } from './Fetch'; // Henter data fra API
 import { loadFavorites, toggleFavorite as toggleFavStorage } from './favourites'; // Favoritt-API
 import { applyFilters } from './filtrering'; // Filtreringslogikk
 import { sortData } from './sort'; // Sorteringslogikk
@@ -13,7 +13,7 @@ const BoligprisHeatmap: React.FC = () => {
   const [filteredData, setFilteredData] = useState<RegionData[]>([]); // Data etter filter + sort
   const [currentIndex, setCurrentIndex] = useState(0); // Hvilken region som vises nå
   const [favorites, setFavorites] = useState<Set<string>>(new Set()); // Sett med favoritt-regionkoder
-  const [sortAscending, setSortAscending] = useState(true); // Sorteringsrekkefølge
+  const [sortAscending, setSortAscending] = useState<boolean | null>(null); // Sorteringsrekkefølge
   const [filterMaxPrice, setFilterMaxPrice] = useState<number | null>(null); // Makspris filter
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false); // Vise bare favoritter?
   const [menuOpen, setMenuOpen] = useState(false); // For mobil meny/hamburger
@@ -114,16 +114,25 @@ const BoligprisHeatmap: React.FC = () => {
           // For desktop: vis sort/filter inline
           <div>
             <label>
-              Sortering pris:
-              <select
-                value={sortAscending ? 'asc' : 'desc'}
-                onChange={e => setSortAscending(e.target.value === 'asc')}
-              >
-                <option value="asc">Lavest først</option>
-                <option value="desc">Høyest først</option>
-              </select>
+            Sortering pris:
+            <select
+              value={sortAscending === null ? '' : sortAscending ? 'asc' : 'desc'}
+ 
+              onChange={e => {
+                if (e.target.value === '') {
+                  setSortAscending(null); // ingen sortering
+                } else {
+                  setSortAscending(e.target.value === 'asc');
+                }
+              }}
+            >
+              <option value="">Ingen sortering</option>
+              <option value="asc">Pris lav-høy</option>
+              <option value="desc">Pris høy-lav</option>
+            </select>
             </label>
             <label style={{ marginLeft: 15 }}>
+
               Maks pris per kvm:
               <input
                 type="number"
