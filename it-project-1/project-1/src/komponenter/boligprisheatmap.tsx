@@ -49,32 +49,32 @@ const BoligprisHeatmap: React.FC = () => {
 
   // EFFECT: Anvend filtrering + sortering når noe endrer seg
   useEffect(() => {
-    // Start med hele dataset
-    let result = data;
+  let result = data;
 
-    // Filtrer
-    result = applyFilters(result, {
-      maxPrice: filterMaxPrice,
-      showFavoritesOnly: showFavoritesOnly,
-    });
+  if (showFavoritesOnly) {
+    result = result.filter(r => r.isFavorite);
+  }
 
-    // Sorter
-    result = sortData(result, sortAscending);
+  if (filterMaxPrice != null) {
+    result = result.filter(r => r.pricePerSqm <= filterMaxPrice);
+  }
 
-    setFilteredData(result);
+  result = sortData(result, sortAscending);
+  setFilteredData(result);
 
-    // Sørg for at currentIndex fortsatt er gyldig
-    if (result.length === 0) {
-      setCurrentIndex(0);
-    } else if (currentIndex >= result.length) {
-      setCurrentIndex(result.length - 1);
-    }
-  }, [data, filterMaxPrice, showFavoritesOnly, sortAscending, currentIndex]);
+  setCurrentIndex(0); // alltid vis første element etter filter
+}, [data, filterMaxPrice, showFavoritesOnly, sortAscending]);
 
   // Funksjon for å toggle favorittstatus
   const toggleFavorite = (code: string) => {
-    const updated = toggleFavStorage(code, favorites); // oppdater fav i storage
+    const { updated, isEmpty} = toggleFavStorage(code, favorites); // oppdater fav i storage
     setFavorites(updated); // sett ny fav state
+    if (showFavoritesOnly && isEmpty) {
+    setShowFavoritesOnly(false);
+  }
+    if (isEmpty) {
+      setCurrentIndex(0); // Gå tilbake til første region
+  }
   };
 
   // Navigasjonsfunksjoner

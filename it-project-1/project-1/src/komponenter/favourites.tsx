@@ -19,7 +19,7 @@ export function saveFavorites(favorites: Set<string>) {
 }
 
 // Veksler favorittstatus for en region
-export function toggleFavorite(code: string, currentFavorites: Set<string>): Set<string> {
+export function toggleFavorite(code: string, currentFavorites: Set<string>): { updated: Set<string>; isEmpty: boolean }{
   const updated = new Set(currentFavorites); // Lag kopi av gjeldende favoritter
   if (updated.has(code)) {
     updated.delete(code); // Fjern hvis den finnes
@@ -27,5 +27,7 @@ export function toggleFavorite(code: string, currentFavorites: Set<string>): Set
     updated.add(code); // Legg til hvis ikke finnes
   }
   saveFavorites(updated); // Lagre oppdatert liste
-  return updated; // Returner ny liste
-}
+  return { updated, isEmpty: updated.size === 0 }; // Returner ny liste
+}// Toggle favorittstatus, returner oppdatert set og om listen er tom
+
+
