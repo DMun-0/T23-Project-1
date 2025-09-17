@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velg byer - Boligpris Heatmap</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+
+    <!-- Header med logo, tittel og navigasjon -->
+    <header id="header-container"></header>
+    <script>
+        // Last inn header (header.html) dynamisk
+        fetch("components/header.html")
+            .then(response => response.text())
+            .then(data => document.getElementById("header-container").innerHTML = data)
+            .catch(err => console.error("Kunne ikke laste header:", err));
+    </script>
+
+    <!-- Hovedinnhold: Byvalg -->
+    <main>
+        <section class="city-selection">
+        <h2>Velg by(er)</h2>
+        <form id="city-form" action="year.html" method="get">
+            <label for="city-select">Velg by(er):</label>
+            <select id="city-select" name="cities" multiple required>
+            <!-- JS fyller inn byene fra SSB API -->
+            </select>
+
+            <!-- Favorittknapp -->
+            <button type="button" id="favorite-btn" class="favorite-btn" aria-label="Legg til/fjern favoritt">⭐</button>
+
+            <!-- Fortsett-knapp -->
+            <button type="submit" class="next-btn">Fortsett</button>
+        </form>
+    </section>
+  </main>
+
+  <script src="scripts/main.js"></script>
+</body>
+</html>

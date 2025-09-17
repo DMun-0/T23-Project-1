@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favoritter - Boligpris Heatmap</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="header-container"></header>
+    <script>
+        fetch("components/header.html")
+            .then(response => response.text())
+            .then(data => document.getElementById("header-container").innerHTML = data)
+            .catch(err => console.error("Kunne ikke laste header:", err));
+    </script>
+
+    <!-- Hovedinnhold: Favoritter -->
+    <main>
+        <section class="favorites-section">
+            <h2>Dine favoritter</h2>
+            <ul id="favorites-list">
+                <!-- JS fyller inn favoritter her -->
+            </ul>
+        </section>
+    </main>
+
+    <script src="scripts/main.js"></script>
+    <script>
+        const favoritesList = document.getElementById('favorites-list');
+
+        // Hent favoritter fra localStorage!!!! MÅ LAGE EN STORAGE FOR Å SKRIVE TIL/FRA FAVORITTER, den skal implementeres her
+        function loadFavorites() {
+            const favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+            favoritesList.innerHTML = '';
+
+            favorites.forEach((fav, index) => {
+                const li = document.createElement('li');
+                li.textContent = `${fav.city ? fav.city : ''} ${fav.year ? '(' + fav.year + ')' : ''} - ${fav.type}`;
+        
+                // Fjern-knapp for hver favoritt
+                const removeBtn = document.createElement('button');
+                removeBtn.textContent = 'Fjern';
+                removeBtn.addEventListener('click', () => {
+                    removeFavorite(index);
+                });
+                li.appendChild(removeBtn);
+                favoritesList.appendChild(li);
+            });
+        }
+
+        // Fjern favoritt fra storage
+            function removeFavorite(index) {
+            const favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+            favorites.splice(index, 1);
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            loadFavorites(); // Oppdater listen
+        }
+
+        // Kjør ved lasting av siden
+        loadFavorites();
+    </script>
+</body>
+</html>
