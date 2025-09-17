@@ -6,7 +6,7 @@ import './App.css'
 
 //komponenter
 import Header from './komponenter/Header';
-import Fetch from './komponenter/Fetch';
+import BoligPrisHeatmap from './komponenter/boligprisheatmap';
 
 
 function App() {
@@ -16,7 +16,7 @@ function App() {
     <>
       <div>
         <Header />;
-        <Fetch />;
+        <BoligPrisHeatmap />;
 
       </div>
       
