@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velg år - Boligpris Heatmap</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="header-container"></header>
+    <script>
+        // Last inn header fra header.html
+        fetch("components/header.html")
+            .then(response => response.text())
+            .then(data => document.getElementById("header-container").innerHTML = data)
+            .catch(err => console.error("Kunne ikke laste header:", err));
+    </script>
+
+    <!-- Hovedinnhold: Årvalg -->
+    <main>
+        <section class="year-selection">
+            <h2>Velg år(er)</h2>
+            <form id="year-form" action="results.html" method="get">
+                <label for="year-select">Velg år:</label>
+                <select id="year-select" name="years" multiple required>
+                    <!-- JS fyller inn årstall fra SSB API -->
+                </select>
+
+                <!-- Favoritt-knapp for år -->
+                <button type="button" id="favorite-year-btn" class="favorite-btn" aria-label="Legg til/fjern favoritt">⭐</button>
+
+                <!-- Fortsett-knapp -->
+                <button type="submit" class="next-btn">Fortsett</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="scripts/main.js"></script>
+    <script>
+        // Hent årstall fra SSB API (eksempel)
+        fetch('https://data.ssb.no/api/v0/dataset/25156?lang=no', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                query: [],
+                response: { format: "json" }
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            const yearSelect = document.getElementById('year-select');
+            // Finn variabel for år
+            const yearVar = data.variables.find(v => v.code === "Tid"); 
+            yearVar.values.forEach((year, index) => {
+                const option = document.createElement('option');
+                option.value = yearVar.values[index];
+                option.textContent = yearVar.valueTexts[index];
+                yearSelect.appendChild(option);
+            });
+        })
+        .catch(error => console.error("Feil ved henting av årstall:", error));
+    </script>
+</body>
+</html>
