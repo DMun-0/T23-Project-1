@@ -1,5 +1,5 @@
 // fetch.tsx
-import type { RegionData } from './types';
+import type { RegionData } from '../utils/types';
 
 export async function fetchRegionData(): Promise<RegionData[]> {
   const res = await fetch('https://data.ssb.no/api/v0/dataset/25156.json?lang=no');

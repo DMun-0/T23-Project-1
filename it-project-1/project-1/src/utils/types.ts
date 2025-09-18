@@ -7,3 +7,4 @@ export interface RegionData {
   pricePerSqm: number;  // Pris per kvadratmeter
   isFavorite: boolean;  // Er den lagt til som favoritt?
 }
+
