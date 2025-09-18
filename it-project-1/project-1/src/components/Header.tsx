@@ -76,6 +76,7 @@ const Header: React.FC<HeaderProps> = ({
               <span>Vis favoritter</span>
             </label>
           </div>
+          
         </nav>
       )}
     </header>
