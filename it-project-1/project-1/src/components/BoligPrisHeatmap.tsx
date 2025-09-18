@@ -50,9 +50,15 @@ const BoligPrisHeatmap: React.FC = () => {
   }, [data, filterMaxPrice, showFavoritesOnly, sortAscending]);
 
   const toggleFavoriteRegion = (code: string) => {
-    const { updated, isEmpty } = toggleFavorite(code, favorites);
+    const { updated } = toggleFavorite(code, favorites);
     setFavorites(updated);
   };
+
+  useEffect(() => {
+  if (showFavoritesOnly && filteredData.length === 0) {
+    setShowFavoritesOnly(false);
+  }
+}, [filteredData, showFavoritesOnly]);
 
   const goPrev = () => currentIndex > 0 && setCurrentIndex(currentIndex - 1);
   const goNext = () => currentIndex < filteredData.length - 1 && setCurrentIndex(currentIndex + 1);
