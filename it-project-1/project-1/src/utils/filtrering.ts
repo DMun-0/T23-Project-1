@@ -18,7 +18,7 @@ export function applyFilters(data: RegionData[], options: FilterOptions): Region
   let filtered = [...data];
 
   if (options.maxPrice != null) {
-    filtered = filtered.filter(r => r.pricePerSqm ?? options.maxPrice);
+    filtered = filtered.filter(r => (r.pricePerSqm ?? 0) <= options.maxPrice);
   }
 
   if (options.showFavoritesOnly) {
