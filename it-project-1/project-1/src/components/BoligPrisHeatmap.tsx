@@ -70,15 +70,20 @@ useEffect(() => {
     setFavorites(updated);
   };
 
-  useEffect(() => {
-  if (showFavoritesOnly && filteredData.length === 0) {
-    setShowFavoritesOnly(false);
-  }
-}, [filteredData, showFavoritesOnly]);
+//TRENGER IKKE DENNE LENGRE JADDA
+//   useEffect(() => {
+//   if (showFavoritesOnly && filteredData.length === 0) {
+//     setShowFavoritesOnly(false);
+//   }
+// }, [filteredData, showFavoritesOnly]);
 
   const goPrev = () => currentIndex > 0 && setCurrentIndex(currentIndex - 1);
   const goNext = () => currentIndex < filteredData.length - 1 && setCurrentIndex(currentIndex + 1);
   const jumpTo = (idx: number) => setCurrentIndex(idx);
+
+  
+const region = filteredData[currentIndex] ?? null;
+
 
 return (
   <div className="app-container">
@@ -92,28 +97,28 @@ return (
       setShowFavoritesOnly={setShowFavoritesOnly}
     />
 
-    {/* Main content: show message if no filtered data, else show region card */}
-    <main className="region-card">
-      {filteredData.length === 0 ? (
-        <div style={{ textAlign: "center", padding: "2rem" }}>
-          Ingen data å vise etter filter.
-        </div>
-      ) : (
-        <>
-          <h2>{filteredData[currentIndex].name}</h2>
-          <p>
-            Pris per kvadratmeter:{" "}
-            <strong>{filteredData[currentIndex].pricePerSqm.toLocaleString("no-NO")}</strong> kr
-          </p>
-          <button
-            onClick={() => toggleFavoriteRegion(filteredData[currentIndex].code)}
-            className="favorite-button"
-          >
-            {filteredData[currentIndex].isFavorite ? "★" : "☆"}
-          </button>
-        </>
-      )}
-    </main>
+<main className={`region-card ${region?.isFavorite ? "favorite" : ""}`}>
+  {region ? (
+    <>
+      <h2>{region.name}</h2>
+      <p>
+        Pris per kvadratmeter:{" "}
+        <strong>{region.pricePerSqm.toLocaleString("no-NO")}</strong> kr
+      </p>
+      <button
+        onClick={() => toggleFavoriteRegion(region.code)}
+        className="favorite-button"
+      >
+        {region.isFavorite ? "★" : "☆"}
+      </button>
+    </>
+  ) : (
+    <div style={{ textAlign: "center", padding: "2rem" }}>
+      Ingen data å vise etter filter.
+    </div>
+  )}
+</main>
+
 
     {/* Navigasjon */}
     <footer className="navigation">

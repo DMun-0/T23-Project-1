@@ -32,7 +32,7 @@ const Header: React.FC<HeaderProps> = ({
         ☰
       </button>
 
-      {/* Mobilmeny */}
+      {/* Meny */}
       {menuOpen && (
         <nav className="mobile-menu">
           <div className="menu-item">
