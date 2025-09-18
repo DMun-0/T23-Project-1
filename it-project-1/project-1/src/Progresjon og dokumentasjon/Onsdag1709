@@ -1,0 +1,26 @@
+Progresjon og dokumentasjon uke 38
+
+Vi møtes onsdag 17/9 kl.14 og jobber til kl.16
+Vi samkjører det vi har av kode og ser over feil vi finner i webapplikasjonen.
+
+Her er feil vi har funnet:
+-når du ikke har flere favourites igjen, så krasjer siden og du får feilmelding.
+-vi har en meny-knapp (hamburger-meny), men den gjør ingenting.
+-du sorterer automatist på lavest pris først. Vi ønsker at den skal være tom og at man deretter kan sortere på det man vil
+-man kan ikke skrive inn filtrering, da krasjer den
+-mangler navigasjonsbar
+-generell estetikk
+-vi henter feil pris fra byene fra APIet
+-skille HTML-body fra tsx
+-fikse breaks for å få bedre oversikt
+-siden husker ikke tidligere valg
+
+Slik blir arbeidsfordelingen frem til ferdag:
+-Elisabeth fikser favoritt + hamburger-meny
+-Anna fikser utseende
+-Danish fikser filtrering + å hente rett pris fra rett by
+-Kristine fikser sortering, breaks og å få den til å huske tidligere valg
+
+Vi avtales å møte alle sammen igjen førstkommende fredag i R22 kl.1215. De som kan møtes før, gjør det.
+Planen er å ferdigstille, sette opp en vm og få hjelp av stud.ass
+Danish er snack ansvarlig til fredag.
