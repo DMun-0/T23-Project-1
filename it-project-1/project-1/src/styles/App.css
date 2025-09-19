@@ -260,6 +260,7 @@ body {
 select:focus,
 input:focus {
   outline: none;}
+  
   @media (max-width: 600px) {
   .region-card {
     flex-direction: column;

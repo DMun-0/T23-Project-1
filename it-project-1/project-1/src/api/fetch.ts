@@ -1,55 +1,55 @@
-// fetch.tsx
-import type { RegionData } from '../utils/types';
+// fetch.ts
+import type { RegionData } from "../utils/types";
 
+// Async function that fetches and transforms region data from SSB API
 export async function fetchRegionData(): Promise<RegionData[]> {
-  // Henter JSON-data fra SSB sitt API
-  const res = await fetch('https://data.ssb.no/api/v0/dataset/25156.json?lang=no');
+  // 🔄 Fetches JSON data from SSB API
+  const res = await fetch("https://data.ssb.no/api/v0/dataset/25156.json?lang=no");
+
+  // ❌ Throw error if response is not OK (used by React Query's error handling)
   if (!res.ok) throw new Error(`HTTP-feil ${res.status}`);
+
+  // ✅ Parse response JSON
   const json = await res.json();
 
   const ds = json.dataset;
 
-  // Henter navneliste for alle regioner
+  // 🏷️ Get region labels (code → name)
   const regionLabels = ds.dimension.Region.category.label;
-  const regionEntries = Object.entries(regionLabels); // [kode, navn] for hver region
+  const regionEntries = Object.entries(regionLabels); // [code, name] entries
 
-  // Henter størrelser (antall verdier) for hver dimensjon: Region, Boligtype, Innhold, År
+  // 🧮 Get dimensions and value array
   const sizes = ds.dimension.size;
-  const values = ds.value; // Verdiene i flatt array
+  const values = ds.value;
 
-  // Henter indeksen for ønsket år (2024)
-  const yearIndex = ds.dimension.Tid.category.index["2024"];
+  // 🔎 Extract indices for filtering
+  const yearIndex = ds.dimension.Tid.category.index["2024"]; // Year: 2024
+  const boligtypeIndex = ds.dimension.Boligtype.category.index["01"]; // Type: eneboliger
+  const kvPrisIndex = ds.dimension.ContentsCode.category.index["KvPris"]; // Variable: Kvadratmeterpris
 
-  // Henter indeksen for ønsket boligtype (eneboliger = "01")
-  const boligtypeIndex = ds.dimension.Boligtype.category.index["01"];
+  // 📏 Dimensions sizes for index calculation
+  const sizeRegion = sizes[0];
+  const sizeBoligtype = sizes[1];
+  const sizeContents = sizes[2];
+  const sizeYear = sizes[3];
 
-  // Henter indeksen for ønsket statistikkvariabel (KvPris = gjennomsnittlig kvadratmeterpris inkl. tomt)
-  const kvPrisIndex = ds.dimension.ContentsCode.category.index["KvPris"];
-
-  // Henter dimensjonsstørrelser for lettere indeksregning
-  const sizeRegion = sizes[0];      // Antall regioner
-  const sizeBoligtype = sizes[1];   // Antall boligtyper
-  const sizeContents = sizes[2];    // Antall statistikkvariabler
-  const sizeYear = sizes[3];        // Antall år
-
-  // Går gjennom alle regioner og regner ut korrekt verdi fra flat array
+  // 🧠 Map through all regions and calculate price index
   return regionEntries.map(([code, name]) => {
-    // Finner riktig indeks for region basert på regionkode
     const regionIndex = ds.dimension.Region.category.index[code];
 
-    // Regner ut indeksen i flat `values`-array basert på multidimensjonale posisjoner
+    // 🔢 Calculate the flat index in the `values` array
     const index =
-      regionIndex * sizeBoligtype * sizeContents * sizeYear + // Flytt til riktig regionblokk
-      boligtypeIndex * sizeContents * sizeYear +              // Flytt til riktig boligtype
-      kvPrisIndex * sizeYear +                                // Flytt til riktig variabel (KvPris)
-      yearIndex;                                              // Flytt til riktig år (2024)
+      regionIndex * sizeBoligtype * sizeContents * sizeYear +
+      boligtypeIndex * sizeContents * sizeYear +
+      kvPrisIndex * sizeYear +
+      yearIndex;
 
-    // Returnerer et objekt for hver region med nødvendig informasjon
+    // Return data in your RegionData format
     return {
-      code,                     // Regionkode (f.eks. "0301")
-      name: name as string,                     // Regionsnavn (f.eks. "Oslo")
-      pricePerSqm: values[index], // Gjennomsnittlig kvadratmeterpris
-      isFavorite: false,        // Favorittstatus (default = false)
+      code,                         // e.g. "0301"
+      name: name as string,         // e.g. "Oslo"
+      pricePerSqm: values[index],   // e.g. 84500
+      isFavorite: false,            // Default, overridden in UI
     };
   });
 }
