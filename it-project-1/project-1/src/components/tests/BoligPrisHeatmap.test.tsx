@@ -1,5 +1,6 @@
 
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { describe, it, expect } from "vitest";
 import { vi } from "vitest";
 import BoligPrisHeatmap from "../BoligPrisHeatmap";
 import * as api from "../../api/fetch";
