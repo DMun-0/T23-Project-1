@@ -260,3 +260,26 @@ body {
 select:focus,
 input:focus {
   outline: none;}
+  @media (max-width: 600px) {
+  .region-card {
+    flex-direction: column;
+  }
+
+  .image-container img {
+    margin-top: 25px;
+    max-width: 300px;
+    max-height: 150px ;
+    object-fit: contain;
+    border-radius: 12px; /* adjust px value to your preference */
+  }
+}
+
+.image-container img {
+  max-width: 700px;
+  max-height: 300px;
+  object-fit: contain;
+  border-radius: 12px; /* adjust px value to your preference */
+}
+
+
+
