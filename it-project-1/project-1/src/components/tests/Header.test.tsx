@@ -1,19 +1,19 @@
-import { render } from "@testing-library/react";
-import Header from "../Header";
-import { describe, it, expect } from "vitest";
+import React from "react";
+import { render, screen } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import BoligPrisHeatmap from "../BoligPrisHeatmap";
 
-describe("Header", () => {
-  it("matcher snapshot", () => {
-    const { asFragment } = render(
-      <Header
-        sortAscending={true}
-        setSortAscending={() => {}}
-        filterMaxPrice={null}
-        setFilterMaxPrice={() => {}}
-        showFavoritesOnly={false}
-        setShowFavoritesOnly={() => {}}
-      />,
+const queryClient = new QueryClient();
+
+describe("BoligPrisHeatmap", () => {
+  it("renders without crashing", () => {
+    render(
+      <QueryClientProvider client={queryClient}>
+        <BoligPrisHeatmap />
+      </QueryClientProvider>
     );
-    expect(asFragment()).toMatchSnapshot();
+
+    // Vi sjekker bare at overskriften vises
+    expect(screen.getByText(/Boligpris Heatmap/i)).toBeInTheDocument();
   });
 });
