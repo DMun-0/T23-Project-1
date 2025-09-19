@@ -1,0 +1,287 @@
+/* App.css - spesifikke komponenter */
+
+/* Header og hamburgermeny */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: #ffffff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+.menu-button {
+  font-size: 1.5rem;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.mobile-menu {
+  position: absolute;
+  top: 100%;
+  right: 1rem;
+  width: 220px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  border-radius: 8px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  z-index: 50;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #1f2937; /* Mørk blå/grå */
+  color: #f9fafb; /* Lys tekst */
+  position: relative;
+  border-bottom: 2px solid #3b82f6; /* Blå kant under header */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.header-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.hamburger-button {
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  color: #f9fafb;
+  cursor: pointer;
+}
+
+.hamburger-button:hover {
+  color: #3b82f6;
+}
+
+/* Kortene */
+.region-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  padding: 1.5rem;
+  text-align: center;
+  margin-top: 1rem;
+  transition: background-color 0.3s ease;
+}
+
+.region-card.favorite {
+  background-color: #fef08a; /* lys gul */
+}
+
+.region-card h2 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.region-card p {
+  margin: 0.25rem 0;
+}
+
+/* Navigasjon */
+.navigation {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.nav-button {
+  flex: 1;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background-color: #e5e7eb;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.2s ease;
+}
+
+.nav-button:hover:not(:disabled) {
+  background-color: #d1d5db;
+}
+
+.nav-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+select {
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+}
+
+input[type="number"] {
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  width: 100%;
+}
+.mobile-menu {
+  position: absolute;
+  top: 100%;
+  right: 1rem;
+  width: 250px;
+  background-color: #ffffff;
+  border: 1px solid #d1d5db; /* Lys grå border */
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  z-index: 100;
+}
+
+.menu-item {
+  display: flex;
+  flex-direction: column;
+  max-width: fit-content;
+}
+
+.menu-label {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: #374151; /* Mørk grå tekst */
+}
+
+.menu-select,
+.menu-input {
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  font-size: 1rem;
+}
+
+.menu-select:focus,
+.menu-input:focus {
+  outline: none;
+  border-color: #3b82f6; /* Blå ved fokus */
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+.menu-checkbox label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  color: #374151;
+}
+
+/* ================= Regionkort ================= */
+.region-card {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+  text-align: center;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.region-card.favorite {
+  border-color: #facc15; /* Gullkant for favoritt */
+  background-color: #fef9c3; /* Lys gul bakgrunn */
+}
+
+.region-card h2 {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.region-card p {
+  font-size: 1rem;
+  color: #4b5563; /* Middels grå tekst */
+  margin-bottom: 1rem;
+}
+
+.region-card button {
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.region-card button:hover {
+  transform: scale(1.2);
+}
+
+/* ================= Navigasjon ================= */
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.5rem;
+  gap: 0.5rem;
+}
+
+.navigation button,
+.navigation select {
+  flex: 1;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  font-size: 1rem;
+  cursor: pointer;
+  background-color: #f3f4f6; /* Lys grå knapp */
+  transition: all 0.2s ease;
+}
+
+.navigation button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.navigation button:hover:not(:disabled) {
+  background-color: #3b82f6;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+/* ================= Generelt ================= */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f9fafb;
+  margin: 0;
+  padding: 0;
+}
+
+select:focus,
+input:focus {
+  outline: none;}
+  
+  @media (max-width: 600px) {
+  .region-card {
+    flex-direction: column;
+  }
+
+  .image-container img {
+    margin-top: 25px;
+    max-width: 300px;
+    max-height: 150px ;
+    object-fit: contain;
+    border-radius: 12px; /* adjust px value to your preference */
+  }
+}
+
+.image-container img {
+  max-width: 700px;
+  max-height: 300px;
+  object-fit: contain;
+  border-radius: 12px; /* adjust px value to your preference */
+}
+
+
+

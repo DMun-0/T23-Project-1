@@ -1,0 +1,21 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Header > matcher snapshot 1`] = `
+<DocumentFragment>
+  <header
+    class="header"
+  >
+    <h1
+      class="header-title"
+    >
+      Boligpris Heatmap
+    </h1>
+    <button
+      aria-label="Toggle meny"
+      class="hamburger-button"
+    >
+      ☰
+    </button>
+  </header>
+</DocumentFragment>
+`;

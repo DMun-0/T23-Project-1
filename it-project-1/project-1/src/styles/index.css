@@ -1,0 +1,21 @@
+/* index.css - globale stiler */
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: #f5f5f5;
+  color: #111827;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+}
+
+select, input {
+  font-family: inherit;
+}
