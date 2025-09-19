@@ -117,6 +117,30 @@ const BoligPrisHeatmap: React.FC = () => {
     setFavorites(updated);
   };
 
+  useEffect(() => {
+    const savedMaxPrice = localStorage.getItem("filterMaxPrice");
+    if (savedMaxPrice) {
+      const num = Number(savedMaxPrice);
+      if (!isNaN(num)) setFilterMaxPrice(num);
+    }
+   
+    const savedShowFavoritesOnly = localStorage.getItem("showFavoritesOnly");
+    if (savedShowFavoritesOnly) {
+      setShowFavoritesOnly(savedShowFavoritesOnly === "true");
+    }
+  }, []);
+   
+  // Oppdaterer localStorage når filter eller visning av favoritter endres
+  useEffect(() => {
+    if (filterMaxPrice !== null) {
+      localStorage.setItem("filterMaxPrice", String(filterMaxPrice));
+    } else {
+      localStorage.removeItem("filterMaxPrice");
+    }
+   
+    localStorage.setItem("showFavoritesOnly", String(showFavoritesOnly));
+  }, [filterMaxPrice, showFavoritesOnly]);
+
   // Navigasjon til forrige region
   const goPrev = () => currentIndex > 0 && setCurrentIndex(currentIndex - 1);
 

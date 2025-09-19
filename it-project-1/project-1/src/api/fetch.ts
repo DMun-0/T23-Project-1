@@ -28,7 +28,6 @@ export async function fetchRegionData(): Promise<RegionData[]> {
   const kvPrisIndex = ds.dimension.ContentsCode.category.index["KvPris"]; // Variable: Kvadratmeterpris
 
   // 📏 Dimensions sizes for index calculation
-  const sizeRegion = sizes[0];
   const sizeBoligtype = sizes[1];
   const sizeContents = sizes[2];
   const sizeYear = sizes[3];
