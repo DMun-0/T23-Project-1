@@ -34,7 +34,7 @@ import bergen from "../images/bergen.jpg";
 const regionContent: Record<string, { img: string; description: string }> = {
   Oslo: { img: oslo, description: "Hovedstaden i Norge" },
   Stavanger: { img: stavanger, description: "Oljehovedstad på Vestlandet" },
-  "Trondheim - Tråante": { img: trondheim, description: "Trondheims alias" },
+  "Trondheim - Tråante": { img: trondheim, description: "Trondheim!!" },
   Bergen: { img: bergen, description: "Vestlandets perle" },
 };
 
