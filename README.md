@@ -28,3 +28,7 @@ Samarbeidet i gruppa har fungert godt. Alle har jobbet jevnt og trutt, og vi har
 
 Prosjektet ble ferdigstilt fredag 19. september. Elisabeth og Danish har hatt ansvar for snacks, og vi har hatt bra samarbeid.
 Vi har levert prosjektet og timeliste, og sitter igjen med mye ny kunnskap og erfaringer som vi tar med oss videre til Prosjekt 2.
+
+
+Per 20.11.25 har Codex blitt brukt til å systematisk "tygge" gjennom feedback/REVIEWS.md.
+Vi har ikke forandret på den overordnede filstrukturen, men ser nå i etterkant av Prosjekt 2 hvor mye vi har plukket opp når det kommer til fullstack best practices, samt standard fremgangsmåte når det kommer til modulariteten av komponenter. Spesielt tydelig er dette når jeg kikket på "basicinfo" folderen, der man ser et meget magert utgangspunkt til de nye verktøyene.

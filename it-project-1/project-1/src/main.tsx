@@ -1,36 +1,29 @@
-// main.tsx
-
-// Import React StrictMode for highlighting potential problems
 import { StrictMode } from "react";
-
-// Import React DOM createRoot API
 import { createRoot } from "react-dom/client";
-
-// Import global and component-specific styles
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import "./styles/index.css";
-import "./styles/App.css"; // App-specific styles
-
-// Import the root App component
+import "./styles/App.css";
 import App from "./App.tsx";
 
-// ✅ TanStack Query imports
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 5 * 60 * 1000,
+      gcTime: 30 * 60 * 1000,
+      refetchOnWindowFocus: false,
+      retry: 1,
+    },
+  },
+});
 
-// 🛠️ (Optional but recommended): Devtools for React Query
-import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
-
-// ✅ Create a single instance of QueryClient
-const queryClient = new QueryClient();
-
-// 🎯 Mount the React application to the DOM
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    {/* Provide React Query context to the whole app */}
     <QueryClientProvider client={queryClient}>
       <App />
-
-      {/* 🧰 React Query Devtools (only show in development) */}
-      <ReactQueryDevtools initialIsOpen={false} />
+      {import.meta.env.DEV && (
+        <ReactQueryDevtools initialIsOpen={false} buttonPosition="top-left" />
+      )}
     </QueryClientProvider>
   </StrictMode>
 );

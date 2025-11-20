@@ -1,9 +1,9 @@
-// sort.tsx
-import type { RegionData } from './types'; // Importer type
+import type { RegionData } from "./types";
 
-// Sorterer data basert på pris
 export function sortData(data: RegionData[], ascending: boolean): RegionData[] {
-  return [...data].sort((a, b) =>
-    ascending ? a.pricePerSqm - b.pricePerSqm : b.pricePerSqm - a.pricePerSqm
-  ); // Returnerer ny sortert array
+  return [...data].sort((a, b) => {
+    const aPrice = Number.isFinite(a.pricePerSqm) ? a.pricePerSqm : 0;
+    const bPrice = Number.isFinite(b.pricePerSqm) ? b.pricePerSqm : 0;
+    return ascending ? aPrice - bPrice : bPrice - aPrice;
+  });
 }

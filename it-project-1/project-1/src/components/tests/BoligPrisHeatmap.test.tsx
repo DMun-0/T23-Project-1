@@ -1,47 +1,63 @@
-
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
-import { vi } from "vitest";
-import BoligPrisHeatmap from "../BoligPrisHeatmap";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import type { ReactElement } from "react";
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import * as api from "../../api/fetch";
-// Mock data
+import BoligPrisHeatmap from "../BoligPrisHeatmap";
+
 const mockRegions = [
-  { code: "1", name: "Oslo", pricePerSqm: 100000, isFavorite: false },
-  { code: "2", name: "Bergen", pricePerSqm: 70000, isFavorite: false },
+  { code: "1", name: "Oslo", pricePerSqm: 100000 },
+  { code: "2", name: "Bergen", pricePerSqm: 70000 },
 ];
-// Mock fetchRegionData
-vi.spyOn(api, "fetchRegionData").mockResolvedValue(mockRegions);
+
+const renderWithClient = (ui: ReactElement) => {
+  const client = new QueryClient({
+    defaultOptions: { queries: { retry: false, staleTime: 0 } },
+  });
+  return render(<QueryClientProvider client={client}>{ui}</QueryClientProvider>);
+};
+
 describe("BoligPrisHeatmap", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    localStorage.clear();
+  });
+
   it("viser regioner fra API", async () => {
-    render(<BoligPrisHeatmap />);
+    vi.spyOn(api, "fetchRegionData").mockResolvedValue(mockRegions);
+    renderWithClient(<BoligPrisHeatmap />);
+
     expect(await screen.findByText("Oslo")).toBeInTheDocument();
-    expect(
-      await screen.findByText(/Pris per kvadratmeter/),
-    ).toBeInTheDocument();
+    expect(await screen.findByText(/Pris per kvm/)).toBeInTheDocument();
   });
+
   it("kan legge til og fjerne favoritt", async () => {
-    render(<BoligPrisHeatmap />);
-    // Vent til data er lastet inn
-    const favButton = await screen.findByRole("button", { name: "☆" });
-    expect(favButton).toBeInTheDocument();
-    // Klikk for å legge til favoritt
-    fireEvent.click(favButton);
-    await waitFor(() => {
-      expect(screen.getByRole("button", { name: "★" })).toBeInTheDocument();
-    });
-    // Klikk for å fjerne favoritt
-    fireEvent.click(screen.getByRole("button", { name: "★" }));
-    await waitFor(() => {
-      expect(screen.getByRole("button", { name: "☆" })).toBeInTheDocument();
-    });
+    vi.spyOn(api, "fetchRegionData").mockResolvedValue(mockRegions);
+    renderWithClient(<BoligPrisHeatmap />);
+    const user = userEvent.setup();
+
+    const favButton = await screen.findByRole("button", { name: "Legg til i favoritter" });
+    await user.click(favButton);
+    expect(await screen.findByRole("button", { name: "Fjern fra favoritter" })).toHaveAttribute(
+      "aria-pressed",
+      "true"
+    );
+
+    await user.click(screen.getByRole("button", { name: "Fjern fra favoritter" }));
+    expect(await screen.findByRole("button", { name: "Legg til i favoritter" })).toHaveAttribute(
+      "aria-pressed",
+      "false"
+    );
   });
+
   it("oppdaterer når man blar til neste region", async () => {
-    render(<BoligPrisHeatmap />);
-    // Vent på første region
+    vi.spyOn(api, "fetchRegionData").mockResolvedValue(mockRegions);
+    renderWithClient(<BoligPrisHeatmap />);
+    const user = userEvent.setup();
+
     expect(await screen.findByText("Oslo")).toBeInTheDocument();
-    // Klikk "Neste"
-    fireEvent.click(screen.getByText("Neste →"));
-    // Nå skal Bergen vises
+    await user.click(screen.getByRole("button", { name: "Neste" }));
     expect(await screen.findByText("Bergen")).toBeInTheDocument();
   });
 });
-

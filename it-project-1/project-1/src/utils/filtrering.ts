@@ -14,10 +14,16 @@ interface FilterOptions {
  * @returns Filtrert array
  */
 export function applyFilters(data: RegionData[], options: FilterOptions): RegionData[] {
-  let filtered = [...data];
-  filtered = filtered.filter(r => (r.pricePerSqm ?? 0) <= (options.maxPrice ?? Infinity));
+  const maxPrice = options.maxPrice ?? Infinity;
+
+  let filtered = data.filter((region) => {
+    const price = Number.isFinite(region.pricePerSqm) ? region.pricePerSqm : Infinity;
+    return price <= maxPrice;
+  });
+
   if (options.showFavoritesOnly) {
-    filtered = filtered.filter(r => r.isFavorite);
+    filtered = filtered.filter((r) => r.isFavorite);
   }
+
   return filtered;
 }
