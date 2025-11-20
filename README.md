@@ -1,5 +1,9 @@
 http://it2810-23.idi.ntnu.no/project1/
 
+Sjekk:
+it-project-1\project-1\README.md
+for kjøring.
+
 Boligpris Heatmap er en webapplikasjon som vi har utviklet i faget IT2810 som en del av Prosjekt 1. Dette har vi gjort i en gruppe på 4 personer, som alle går samme studie (digital infrastruktur og cybersikkerhet).
 Målet med applikasjonen er å gi brukeren en visuell oversikt over boligpriser per kvadratmeter i ulike byer i Norge. Brukeren kan filtrere og sortere områder, lagre favoritter og navigere mellom byene. Applikasjonen er responsiv og fungerer både på desktop og mobil.
 
