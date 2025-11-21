@@ -1,28 +1,28 @@
-import React, { useEffect, useMemo, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
-import Header from "./Header";
-import { fetchRegionData } from "../api/fetch";
-import { applyFilters } from "../utils/filtrering";
-import { sortData } from "../utils/sort";
-import { loadFavorites, toggleFavorite } from "../utils/favorites";
-import type { ApiRegion, RegionData } from "../utils/types";
-import oslo from "../images/oslo.jpg";
-import stavanger from "../images/stavanger.avif";
-import trondheim from "../images/trondheim.jpg";
-import bergen from "../images/bergen.jpg";
+import React, { useEffect, useMemo, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import Header from './Header';
+import { fetchRegionData } from '../api/fetch';
+import { applyFilters } from '../utils/filtrering';
+import { sortData } from '../utils/sort';
+import { loadFavorites, toggleFavorite } from '../utils/favorites';
+import type { ApiRegion, RegionData } from '../utils/types';
+import oslo from '../images/oslo.jpg';
+import stavanger from '../images/stavanger.avif';
+import trondheim from '../images/trondheim.jpg';
+import bergen from '../images/bergen.jpg';
 
 type FilterState = {
   maxPrice: number | null;
   showFavoritesOnly: boolean;
 };
 
-const defaultImage = { img: oslo, description: "" };
+const defaultImage = { img: oslo, description: '' };
 
 const regionContent: Record<string, { img: string; description: string }> = {
-  Oslo: { img: oslo, description: "Hovedstaden med Norges største boligmarked." },
-  Stavanger: { img: stavanger, description: "Oljehovedstad med høy aktivitet og vekst." },
-  Trondheim: { img: trondheim, description: "Teknologiby og studentmiljø med jevn prisvekst." },
-  Bergen: { img: bergen, description: "Vestlandets metropol med utsikt til fjell og fjord." },
+  Oslo: { img: oslo, description: 'Hovedstaden med Norges største boligmarked.' },
+  Stavanger: { img: stavanger, description: 'Oljehovedstad med høy aktivitet og vekst.' },
+  Trondheim: { img: trondheim, description: 'Teknologiby og studentmiljø med jevn prisvekst.' },
+  Bergen: { img: bergen, description: 'Vestlandets metropol med utsikt til fjell og fjord.' },
 };
 
 const getRegionContent = (regionName: string) => {
@@ -34,11 +34,11 @@ const getRegionContent = (regionName: string) => {
 
 const loadFilterState = (): FilterState => {
   try {
-    const max = localStorage.getItem("filterMaxPrice");
-    const favoritesOnly = localStorage.getItem("showFavoritesOnly");
+    const max = localStorage.getItem('filterMaxPrice');
+    const favoritesOnly = localStorage.getItem('showFavoritesOnly');
     return {
       maxPrice: max && Number.isFinite(Number(max)) ? Number(max) : null,
-      showFavoritesOnly: favoritesOnly === "true",
+      showFavoritesOnly: favoritesOnly === 'true',
     };
   } catch {
     return { maxPrice: null, showFavoritesOnly: false };
@@ -57,7 +57,7 @@ const BoligPrisHeatmap: React.FC = () => {
     isError,
     error,
   } = useQuery<ApiRegion[]>({
-    queryKey: ["regions"],
+    queryKey: ['regions'],
     queryFn: () => fetchRegionData(),
   });
 
@@ -87,7 +87,11 @@ const BoligPrisHeatmap: React.FC = () => {
   useEffect(() => {
     if (!selectedCode && filteredData.length > 0) {
       setSelectedCode(filteredData[0].code);
-    } else if (selectedCode && filteredData.every((r) => r.code !== selectedCode) && filteredData.length > 0) {
+    } else if (
+      selectedCode &&
+      filteredData.every((r) => r.code !== selectedCode) &&
+      filteredData.length > 0
+    ) {
       setSelectedCode(filteredData[0].code);
     }
   }, [filteredData, selectedCode]);
@@ -111,11 +115,11 @@ const BoligPrisHeatmap: React.FC = () => {
   useEffect(() => {
     try {
       if (maxPrice !== null) {
-        localStorage.setItem("filterMaxPrice", String(maxPrice));
+        localStorage.setItem('filterMaxPrice', String(maxPrice));
       } else {
-        localStorage.removeItem("filterMaxPrice");
+        localStorage.removeItem('filterMaxPrice');
       }
-      localStorage.setItem("showFavoritesOnly", String(showFavoritesOnly));
+      localStorage.setItem('showFavoritesOnly', String(showFavoritesOnly));
     } catch {
       // ignore storage errors
     }
@@ -161,12 +165,12 @@ const BoligPrisHeatmap: React.FC = () => {
 
         {isError && (
           <section className="status status--error">
-            Feil ved henting av data: {error instanceof Error ? error.message : "Ukjent feil"}
+            Feil ved henting av data: {error instanceof Error ? error.message : 'Ukjent feil'}
           </section>
         )}
 
         {!isLoading && !isError && region && (
-          <article className={`region-card ${region.isFavorite ? "favorite" : ""}`}>
+          <article className={`region-card ${region.isFavorite ? 'favorite' : ''}`}>
             <div className="region-card__header">
               <div>
                 <p className="eyebrow">Region</p>
@@ -177,16 +181,16 @@ const BoligPrisHeatmap: React.FC = () => {
                 onClick={() => toggleFavoriteRegion(region.code)}
                 className="favorite-button"
                 aria-pressed={region.isFavorite}
-                aria-label={region.isFavorite ? "Fjern fra favoritter" : "Legg til i favoritter"}
+                aria-label={region.isFavorite ? 'Fjern fra favoritter' : 'Legg til i favoritter'}
               >
-                {region.isFavorite ? "★" : "☆"}
+                {region.isFavorite ? '★' : '☆'}
               </button>
             </div>
 
             <div className="region-card__body">
               <div className="region-card__copy">
                 <p className="price">
-                  Pris per kvm: <strong>{region.pricePerSqm.toLocaleString("nb-NO")}</strong> kr
+                  Pris per kvm: <strong>{region.pricePerSqm.toLocaleString('nb-NO')}</strong> kr
                 </p>
 
                 {content.description && <p className="description">{content.description}</p>}
@@ -215,12 +219,12 @@ const BoligPrisHeatmap: React.FC = () => {
         </button>
 
         <select
-        className="nav-select"
-        value={selectedCode ?? ""}
-        onChange={(e) => jumpTo(e.target.value)}
-        disabled={filteredData.length === 0}
-        aria-label="Velg region"
-      >
+          className="nav-select"
+          value={selectedCode ?? ''}
+          onChange={(e) => jumpTo(e.target.value)}
+          disabled={filteredData.length === 0}
+          aria-label="Velg region"
+        >
           {filteredData.map((r) => (
             <option key={r.code} value={r.code}>
               {r.name}

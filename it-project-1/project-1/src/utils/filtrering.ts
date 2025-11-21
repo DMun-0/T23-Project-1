@@ -1,11 +1,11 @@
 //filtrering.ts
-import type { RegionData } from "./types";
+import type { RegionData } from './types';
 /**
  * Grensesnitt for filtervalg
  */
 interface FilterOptions {
-  maxPrice?: number | null;          // Maks pris per kvm
-  showFavoritesOnly?: boolean;       // Vis kun favoritter?
+  maxPrice?: number | null; // Maks pris per kvm
+  showFavoritesOnly?: boolean; // Vis kun favoritter?
 }
 /**
  * Filtrerer regiondata basert på filtervalg

@@ -7,4 +7,3 @@ export interface ApiRegion {
 export interface RegionData extends ApiRegion {
   isFavorite: boolean;
 }
-

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState } from 'react';
 
 interface HeaderProps {
   sortAscending: boolean;
@@ -8,7 +8,7 @@ interface HeaderProps {
   showFavoritesOnly: boolean;
   setShowFavoritesOnly: (val: boolean) => void;
   onResetFilters: () => void;
-  minPrice: number | null;
+  minPrice?: number | null;
 }
 
 const Header: React.FC<HeaderProps> = ({
@@ -19,7 +19,7 @@ const Header: React.FC<HeaderProps> = ({
   showFavoritesOnly,
   setShowFavoritesOnly,
   onResetFilters,
-  minPrice,
+  minPrice = null,
 }) => {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -31,8 +31,8 @@ const Header: React.FC<HeaderProps> = ({
         </label>
         <select
           id="sort"
-          value={sortAscending ? "asc" : "desc"}
-          onChange={(e) => setSortAscending(e.target.value === "asc")}
+          value={sortAscending ? 'asc' : 'desc'}
+          onChange={(e) => setSortAscending(e.target.value === 'asc')}
           className="menu-select"
         >
           <option value="asc">Lavest pris først</option>
@@ -49,12 +49,12 @@ const Header: React.FC<HeaderProps> = ({
           type="number"
           min={0}
           inputMode="numeric"
-          value={filterMaxPrice ?? ""}
+          value={filterMaxPrice ?? ''}
           placeholder="Eks. 52000"
           className="menu-input"
           onChange={(e) => {
             const val = e.target.value;
-            if (val === "") {
+            if (val === '') {
               setFilterMaxPrice(null);
               return;
             }
@@ -64,7 +64,7 @@ const Header: React.FC<HeaderProps> = ({
         />
         {filterMaxPrice !== null && minPrice !== null && filterMaxPrice < minPrice && (
           <p className="input-hint input-hint--warning" role="status" aria-live="polite">
-            Må være høyere enn {minPrice.toLocaleString("nb-NO")} kr
+            Må være høyere enn {minPrice.toLocaleString('nb-NO')} kr
           </p>
         )}
       </div>
@@ -106,7 +106,7 @@ const Header: React.FC<HeaderProps> = ({
           type="button"
           onClick={() => setMenuOpen((open) => !open)}
           className="hamburger-button"
-          aria-label={menuOpen ? "Lukk filtermeny" : "Åpne filtermeny"}
+          aria-label={menuOpen ? 'Lukk filtermeny' : 'Åpne filtermeny'}
           aria-expanded={menuOpen}
           aria-controls="header-controls"
         >
@@ -115,7 +115,7 @@ const Header: React.FC<HeaderProps> = ({
 
         <nav
           id="header-controls"
-          className={`mobile-menu ${menuOpen ? "is-open" : ""}`}
+          className={`mobile-menu ${menuOpen ? 'is-open' : ''}`}
           aria-label="Filter og sortering"
         >
           {menuOpen && renderControls()}

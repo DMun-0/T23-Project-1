@@ -1,4 +1,4 @@
-import type { RegionData } from "./types";
+import type { RegionData } from './types';
 
 export function sortData(data: RegionData[], ascending: boolean): RegionData[] {
   return [...data].sort((a, b) => {

@@ -1,4 +1,4 @@
-import BoligPrisHeatmap from "./components/BoligPrisHeatmap";
+import BoligPrisHeatmap from './components/BoligPrisHeatmap';
 
 function App() {
   return <BoligPrisHeatmap />;

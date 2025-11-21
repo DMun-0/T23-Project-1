@@ -1,11 +1,11 @@
-import { render, screen } from "@testing-library/react";
-import { describe, it, expect } from "vitest";
-import Header from "../Header";
+import { render, screen } from '@testing-library/react';
+import { describe, it, expect } from 'vitest';
+import Header from '../Header';
 
 const noop = () => {};
 
-describe("Header", () => {
-  it("viser kontroller for sortering og filter", () => {
+describe('Header', () => {
+  it('viser kontroller for sortering og filter', () => {
     render(
       <Header
         sortAscending={true}
@@ -15,12 +15,13 @@ describe("Header", () => {
         showFavoritesOnly={false}
         setShowFavoritesOnly={noop}
         onResetFilters={noop}
+        minPrice={null}
       />
     );
 
-    expect(screen.getByText("Boligpris Heatmap")).toBeInTheDocument();
-    expect(screen.getByLabelText("Sortering")).toBeInTheDocument();
-    expect(screen.getByLabelText("Maks pris per kvm")).toBeInTheDocument();
-    expect(screen.getByLabelText("Åpne filtermeny")).toBeInTheDocument();
+    expect(screen.getByText('Boligpris Heatmap')).toBeInTheDocument();
+    expect(screen.getByLabelText('Sortering')).toBeInTheDocument();
+    expect(screen.getByLabelText('Maks pris per kvm')).toBeInTheDocument();
+    expect(screen.getByLabelText('Åpne filtermeny')).toBeInTheDocument();
   });
 });
