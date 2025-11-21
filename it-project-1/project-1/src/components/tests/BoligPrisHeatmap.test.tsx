@@ -5,7 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as api from '../../api/fetch';
 import BoligPrisHeatmap from '../BoligPrisHeatmap';
-
+// Mock data
 const mockRegions = [
   { code: '1', name: 'Oslo', pricePerSqm: 100000 },
   { code: '2', name: 'Bergen', pricePerSqm: 70000 },
