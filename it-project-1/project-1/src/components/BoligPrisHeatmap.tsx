@@ -1,117 +1,130 @@
-// Importer React og nødvendige hooks
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import Header from './Header';
+import { fetchRegionData } from '../api/fetch';
+import { applyFilters } from '../utils/filtrering';
+import { sortData } from '../utils/sort';
+import { loadFavorites, toggleFavorite } from '../utils/favorites';
+import type { ApiRegion, RegionData } from '../utils/types';
+import oslo from '../images/oslo.jpg';
+import stavanger from '../images/stavanger.avif';
+import trondheim from '../images/trondheim.jpg';
+import bergen from '../images/bergen.jpg';
 
-// Importer TypeScript type for regiondata
-import type { RegionData } from "../utils/types";
-
-// Importer funksjon for å hente data fra API
-import { fetchRegionData } from "../api/fetch";
-
-// Importer funksjoner for favoritter
-import { loadFavorites, toggleFavorite } from "../utils/favorites";
-
-// Importer sorteringsfunksjon
-import { sortData } from "../utils/sort";
-
-// Importer Header-komponent med filter og sorteringskontroller
-import Header from "./Header";
-
-// Importer funksjon for filtrering
-import { applyFilters } from "../utils/filtrering";
-
-// Importer React Query hook
-import { useQuery } from "@tanstack/react-query";
-
-// Import bilder for regioner
-import oslo from "../images/oslo.jpg";
-import stavanger from "../images/stavanger.avif";
-import trondheim from "../images/trondheim.jpg";
-import bergen from "../images/bergen.jpg";
-
-/**
- * Objekt med bilde og ekstra beskrivelse for hver region
- */
-const regionContent: Record<string, { img: string; description: string }> = {
-  Oslo: { img: oslo, description: "Hovedstaden i Norge" },
-  Stavanger: { img: stavanger, description: "Oljehovedstad på Vestlandet" },
-  "Trondheim - Tråante": { img: trondheim, description: "Trondheim!!" },
-  Bergen: { img: bergen, description: "Vestlandets perle" },
+type FilterState = {
+  maxPrice: number | null;
+  showFavoritesOnly: boolean;
 };
 
-/**
- * Funksjon som returnerer bilde og beskrivelse for en region
- * - Forsøker eksakt match først
- * - Forsøker delvis match hvis eksakt match ikke finnes
- * - Returnerer fallback (Oslo) hvis ingen match
- */
-const getRegionContent = (regionName: string) => {
-  // Eksakt match
-  if (regionContent[regionName]) return regionContent[regionName];
+const defaultImage = { img: oslo, description: '' };
 
-  // Delvis match (for eksempel "Trondheim" matcher "Trondheim - Tråante")
-  const matchedKey = Object.keys(regionContent).find((key) =>
+const regionContent: Record<string, { img: string; description: string }> = {
+  Oslo: { img: oslo, description: 'Hovedstaden med Norges største boligmarked.' },
+  Stavanger: { img: stavanger, description: 'Oljehovedstad med høy aktivitet og vekst.' },
+  Trondheim: { img: trondheim, description: 'Teknologiby og studentmiljø med jevn prisvekst.' },
+  Bergen: { img: bergen, description: 'Vestlandets metropol med utsikt til fjell og fjord.' },
+};
+
+const getRegionContent = (regionName: string) => {
+  const match = Object.keys(regionContent).find((key) =>
     regionName.toLowerCase().includes(key.toLowerCase())
   );
-  if (matchedKey) return regionContent[matchedKey];
-
-  // Fallback
-  return { img: oslo, description: "" };
+  return (match && regionContent[match]) || defaultImage;
 };
 
-// Hovedkomponent
+const loadFilterState = (): FilterState => {
+  try {
+    const max = localStorage.getItem('filterMaxPrice');
+    const favoritesOnly = localStorage.getItem('showFavoritesOnly');
+    return {
+      maxPrice: max && Number.isFinite(Number(max)) ? Number(max) : null,
+      showFavoritesOnly: favoritesOnly === 'true',
+    };
+  } catch {
+    return { maxPrice: null, showFavoritesOnly: false };
+  }
+};
+
 const BoligPrisHeatmap: React.FC = () => {
-  // State for favoritter (Set for rask lookup)
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
-
-  // State for hvilken region som vises (indeks i filtrert liste)
-  const [currentIndex, setCurrentIndex] = useState(0);
-
-  // State for sorteringsrekkefølge (true = stigende)
+  const [selectedCode, setSelectedCode] = useState<string | null>(null);
   const [sortAscending, setSortAscending] = useState(true);
+  const [{ maxPrice, showFavoritesOnly }, setFilters] = useState<FilterState>(loadFilterState);
 
-  // State for makspris filter
-  const [filterMaxPrice, setFilterMaxPrice] = useState<number | null>(null);
-
-  // State for å vise kun favoritter
-  const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
-
-  // Hent data fra API med React Query
   const {
-    data: rawData = [], // Default til tom array hvis data undefined
-    isLoading, // true mens data hentes
-    isError, // true hvis det oppstår feil
-    error, // feilobjekt
-  } = useQuery<RegionData[]>({
-    queryKey: ["regions"], // Unik nøkkel for caching
-    queryFn: fetchRegionData, // Funksjon som henter data
+    data: apiRegions = [],
+    isLoading,
+    isError,
+    error,
+  } = useQuery<ApiRegion[]>({
+    queryKey: ['regions'],
+    queryFn: () => fetchRegionData(),
   });
 
-  // Legg til isFavorite property basert på favoritter
-  const data = rawData.map((r) => ({
-    ...r,
-    isFavorite: favorites.has(r.code),
-  }));
-
-  // Filtrer og sorter data
-  const filteredData = sortData(
-    applyFilters(data, { maxPrice: filterMaxPrice, showFavoritesOnly }),
-    sortAscending
-  );
-
-  // Hvis filtrert liste har færre elementer enn currentIndex, juster index
   useEffect(() => {
-    if (currentIndex >= filteredData.length) {
-      setCurrentIndex(Math.max(filteredData.length - 1, 0));
-    }
-  }, [filteredData, currentIndex]);
-
-  // Last inn favoritter fra localStorage ved mount
-  useEffect(() => {
-    const fav = loadFavorites();
-    setFavorites(fav);
+    setFavorites(loadFavorites());
   }, []);
 
-  // Toggle favorittstatus for en region
+  const regions: RegionData[] = useMemo(
+    () =>
+      apiRegions.map((region) => ({
+        ...region,
+        isFavorite: favorites.has(region.code),
+      })),
+    [apiRegions, favorites]
+  );
+
+  const minPrice = useMemo(() => {
+    if (!apiRegions.length) return null;
+    return Math.min(...apiRegions.map((r) => r.pricePerSqm));
+  }, [apiRegions]);
+
+  const filteredData = useMemo(() => {
+    const filtered = applyFilters(regions, { maxPrice, showFavoritesOnly });
+    return sortData(filtered, sortAscending);
+  }, [regions, maxPrice, showFavoritesOnly, sortAscending]);
+
+  useEffect(() => {
+    if (!selectedCode && filteredData.length > 0) {
+      setSelectedCode(filteredData[0].code);
+    } else if (
+      selectedCode &&
+      filteredData.every((r) => r.code !== selectedCode) &&
+      filteredData.length > 0
+    ) {
+      setSelectedCode(filteredData[0].code);
+    }
+  }, [filteredData, selectedCode]);
+
+  const currentIndex = filteredData.findIndex((r) => r.code === selectedCode);
+  const region = currentIndex >= 0 ? filteredData[currentIndex] : null;
+  const content = region ? getRegionContent(region.name) : defaultImage;
+
+  const setMaxPrice = (value: number | null) => {
+    setFilters((prev) => ({ ...prev, maxPrice: value }));
+  };
+
+  const setShowFavoritesOnly = (value: boolean) => {
+    setFilters((prev) => ({ ...prev, showFavoritesOnly: value }));
+  };
+
+  const resetFilters = () => {
+    setFilters({ maxPrice: null, showFavoritesOnly: false });
+  };
+
+  useEffect(() => {
+    try {
+      if (maxPrice !== null) {
+        localStorage.setItem('filterMaxPrice', String(maxPrice));
+      } else {
+        localStorage.removeItem('filterMaxPrice');
+      }
+      localStorage.setItem('showFavoritesOnly', String(showFavoritesOnly));
+    } catch {
+      // ignore storage errors
+    }
+  }, [maxPrice, showFavoritesOnly]);
+
   const toggleFavoriteRegion = (code: string) => {
     const { updated } = toggleFavorite(code, favorites);
     setFavorites(updated);
@@ -141,114 +154,118 @@ useEffect(() => {
   localStorage.setItem("showFavoritesOnly", String(showFavoritesOnly));
 }, [filterMaxPrice, showFavoritesOnly]);
 
-  // Navigasjon til forrige region
-  const goPrev = () => currentIndex > 0 && setCurrentIndex(currentIndex - 1);
+  const goPrev = () => {
+    if (currentIndex > 0) {
+      setSelectedCode(filteredData[currentIndex - 1].code);
+    }
+  };
 
-  // Navigasjon til neste region
-  const goNext = () =>
-    currentIndex < filteredData.length - 1 &&
-    setCurrentIndex(currentIndex + 1);
+  const goNext = () => {
+    if (currentIndex < filteredData.length - 1) {
+      setSelectedCode(filteredData[currentIndex + 1].code);
+    }
+  };
 
-  // Hopp til spesifikk region via select
-  const jumpTo = (idx: number) => setCurrentIndex(idx);
+  const jumpTo = (code: string) => {
+    if (!code) return;
+    setSelectedCode(code);
+  };
 
-  // Hent region som skal vises basert på currentIndex
-  const region = filteredData[currentIndex] ?? null;
-
-  // Hent bilde og beskrivelse for regionen
-  const content = region ? getRegionContent(region.name) : { img: oslo, description: "" };
-
-  // JSX return
   return (
-    <div className="app-container">
-      {/* Header med sortering og filter */}
+    <div className="app-shell">
       <Header
         sortAscending={sortAscending}
         setSortAscending={setSortAscending}
-        filterMaxPrice={filterMaxPrice}
-        setFilterMaxPrice={setFilterMaxPrice}
+        filterMaxPrice={maxPrice}
+        setFilterMaxPrice={setMaxPrice}
         showFavoritesOnly={showFavoritesOnly}
         setShowFavoritesOnly={setShowFavoritesOnly}
+        onResetFilters={resetFilters}
+        minPrice={minPrice}
       />
 
-      {/* Håndtering av loading, error eller visning av region */}
-      {isLoading ? (
-        <main style={{ textAlign: "center", padding: "2rem" }}>Laster data...</main>
-      ) : isError ? (
-        <main style={{ textAlign: "center", padding: "2rem", color: "red" }}>
-          Feil ved henting av data: {String(error)}
-        </main>
-      ) : region ? (
-        <main className={`region-card ${region.isFavorite ? "favorite" : ""}`}>
-          {/* Regionens navn */}
-          <h2>{region.name}</h2>
+      <main className="content" aria-live="polite">
+        {isLoading && <section className="status status--info">Laster data...</section>}
 
-          {/* Pris per kvadratmeter */}
-          <p>
-            Pris per kvadratmeter:{" "}
-            <strong>{region.pricePerSqm.toLocaleString("no-NO")}</strong> kr
-          </p>
+        {isError && (
+          <section className="status status--error">
+            Feil ved henting av data: {error instanceof Error ? error.message : 'Ukjent feil'}
+          </section>
+        )}
 
-          {/* Favorittknapp */}
-          <button
-            onClick={() => toggleFavoriteRegion(region.code)}
-            className="favorite-button"
-          >
-            {region.isFavorite ? "★" : "☆"}
-          </button>
+        {!isLoading && !isError && region && (
+          <article className={`region-card ${region.isFavorite ? 'favorite' : ''}`}>
+            <div className="region-card__header">
+              <div>
+                <p className="eyebrow">Region</p>
+                <h2>{region.name}</h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => toggleFavoriteRegion(region.code)}
+                className="favorite-button"
+                aria-pressed={region.isFavorite}
+                aria-label={region.isFavorite ? 'Fjern fra favoritter' : 'Legg til i favoritter'}
+              >
+                {region.isFavorite ? '★' : '☆'}
+              </button>
+            </div>
 
-          {/* Regionens bilde */}
-          <div className="image-container">
-            <img src={content.img} alt={region.name} />
-          </div>
+            <div className="region-card__body">
+              <div className="region-card__copy">
+                <p className="price">
+                  Pris per kvm: <strong>{region.pricePerSqm.toLocaleString('nb-NO')}</strong> kr
+                </p>
 
-          {/* Beskrivelse */}
-          {content.description && <p>{content.description}</p>}
-        </main>
-      ) : (
-        // Vis melding hvis ingen data etter filter
-        <main style={{ textAlign: "center", padding: "2rem" }}>
-          Ingen data å vise etter filter.
-        </main>
-      )}
+                {content.description && <p className="description">{content.description}</p>}
+              </div>
 
-      {/* Navigasjon nederst */}
-      <footer className="navigation">
-        {/* Forrige knapp */}
-        <button
-          className="nav-button"
-          onClick={goPrev}
-          disabled={currentIndex === 0}
-        >
-          ← Forrige
+              <div className="image-container">
+                <img src={content.img} alt={region.name} />
+              </div>
+            </div>
+          </article>
+        )}
+
+        {!isLoading && !isError && !region && (
+          <section className="status status--empty">
+            <p>Ingen data å vise med gjeldende filter.</p>
+            <button type="button" className="nav-button" onClick={resetFilters}>
+              Nullstill filtre
+            </button>
+          </section>
+        )}
+      </main>
+
+      <footer className="navigation" aria-label="Navigasjon mellom regioner">
+        <button className="nav-button" onClick={goPrev} disabled={currentIndex <= 0}>
+          Forrige
         </button>
 
-        {/* Velg region via dropdown */}
         <select
           className="nav-select"
-          value={currentIndex}
-          onChange={(e) => jumpTo(Number(e.target.value))}
+          value={selectedCode ?? ''}
+          onChange={(e) => jumpTo(e.target.value)}
           disabled={filteredData.length === 0}
+          aria-label="Velg region"
         >
-          {filteredData.map((r, idx) => (
-            <option key={r.code} value={idx}>
+          {filteredData.map((r) => (
+            <option key={r.code} value={r.code}>
               {r.name}
             </option>
           ))}
         </select>
 
-        {/* Neste knapp */}
         <button
           className="nav-button"
           onClick={goNext}
           disabled={currentIndex === filteredData.length - 1 || filteredData.length === 0}
         >
-          Neste →
+          Neste
         </button>
       </footer>
     </div>
   );
 };
 
-// Eksporter komponent
 export default BoligPrisHeatmap;

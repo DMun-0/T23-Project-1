@@ -1,19 +1,27 @@
-import React from "react";
-import { render, screen } from "@testing-library/react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import BoligPrisHeatmap from "../BoligPrisHeatmap";
+import { render, screen } from '@testing-library/react';
+import { describe, it, expect } from 'vitest';
+import Header from '../Header';
 
-const queryClient = new QueryClient();
+const noop = () => {};
 
-describe("BoligPrisHeatmap", () => {
-  it("renders without crashing", () => {
+describe('Header', () => {
+  it('viser kontroller for sortering og filter', () => {
     render(
-      <QueryClientProvider client={queryClient}>
-        <BoligPrisHeatmap />
-      </QueryClientProvider>
+      <Header
+        sortAscending={true}
+        setSortAscending={noop}
+        filterMaxPrice={null}
+        setFilterMaxPrice={noop}
+        showFavoritesOnly={false}
+        setShowFavoritesOnly={noop}
+        onResetFilters={noop}
+        minPrice={null}
+      />
     );
 
-    // Vi sjekker bare at overskriften vises
-    expect(screen.getByText(/Boligpris Heatmap/i)).toBeInTheDocument();
+    expect(screen.getByText('Boligpris Heatmap')).toBeInTheDocument();
+    expect(screen.getByLabelText('Sortering')).toBeInTheDocument();
+    expect(screen.getByLabelText('Maks pris per kvm')).toBeInTheDocument();
+    expect(screen.getByLabelText('Åpne filtermeny')).toBeInTheDocument();
   });
 });
