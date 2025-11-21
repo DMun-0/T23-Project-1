@@ -101,6 +101,8 @@
   display: flex;
 }
 
+
+
 .hamburger-icon {
   position: relative;
   display: block;
@@ -181,12 +183,13 @@
 
 .reset-button {
   padding: 0.65rem 1rem;
+  width: 120px;
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   background: rgba(255, 255, 255, 0.07);
   color: #e2e8f0;
   cursor: pointer;
-  min-height: 88px;
+  min-height: 40px;
 }
 
 .reset-button:hover {

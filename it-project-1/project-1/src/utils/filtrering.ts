@@ -1,6 +1,6 @@
 //filtrering.ts
 import type { RegionData } from './types';
-/**
+/*
  * Grensesnitt for filtervalg
  */
 interface FilterOptions {
