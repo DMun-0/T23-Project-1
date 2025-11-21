@@ -1,32 +1,32 @@
 ## Boligpris Heatmap
 - http://it2810-23.idi.ntnu.no/project1/
-Boligpris Heatmap er en webapplikasjon som gir en visuell oversikt over boligpriser per kvadratmeter i ulike norske byer, med funksjonalitet for filtrering, sortering, favoritter og navigasjon mellom regioner. Applikasjonen er responsiv og tilpasset både desktop og mobil.
+- Boligpris Heatmap er en webapplikasjon som gir en visuell oversikt over boligpriser per kvadratmeter i ulike norske byer, med funksjonalitet for filtrering, sortering, favoritter og navigasjon mellom regioner. Applikasjonen er responsiv og tilpasset både desktop og mobil.
 
 ### Idé og konsept
 
-Navn: Boligpris Heatmap
-Type applikasjon: Visualisering av boligpriser i Norge
-Fokus: Enkel navigasjon, filtrering, sortering, lagring av favoritter
-Mål: Gi brukeren en intuitiv og oversiktlig måte å utforske boligmarkedet på
+- Navn: Boligpris Heatmap
+- Type applikasjon: Visualisering av boligpriser i Norge
+- Fokus: Enkel navigasjon, filtrering, sortering, lagring av favoritter
+- Mål: Gi brukeren en intuitiv og oversiktlig måte å utforske boligmarkedet på
 
 ### Funksjonalitet
 
-Henter boligdata fra et REST API
-Filtrering på maks pris per kvadratmeter
-Visning av favorittregioner
-Navigasjon mellom regioner med forrige/neste-knapper og nedtrekksmeny
-Sortering av regioner etter pris
-Responsivt design for bruk på ulike enheter
-Lagring av filtervalg og favoritter i localStorage
-Tastaturnavigasjon og tilgjengelighet
+- Henter boligdata fra et REST API
+- Filtrering på maks pris per kvadratmeter
+- Visning av favorittregioner
+- Navigasjon mellom regioner med forrige/neste-knapper og nedtrekksmeny
+- Sortering av regioner etter pris
+- Responsivt design for bruk på ulike enheter
+- Lagring av filtervalg og favoritter i localStorage
+- Tastaturnavigasjon og tilgjengelighet
 
 ### Teknologier
 
-Frontend: React + TypeScript + Vite
-Data fetching: TanStack Query
-Testing: Vitest + Testing Library
-Versjonskontroll: Git og GitHub/GitLab
-Linting: ESLint og Prettier
+- Frontend: React + TypeScript + Vite
+- Data fetching: TanStack Query
+- Testing: Vitest + Testing Library
+- Versjonskontroll: Git og GitHub/GitLab
+- Linting: ESLint og Prettier
 
 ### Installasjon og kjøring lokalt
 
