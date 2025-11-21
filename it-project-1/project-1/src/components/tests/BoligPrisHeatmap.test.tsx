@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactElement } from 'react';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as api from '../../api/fetch';
@@ -154,7 +154,6 @@ describe('BoligPrisHeatmap', () => {
     ]);
   
     renderWithClient(<BoligPrisHeatmap />);
-    const user = userEvent.setup();
   
     // Vent på at Oslo vises
     const osloHeading = await screen.findByRole('heading', { level: 2 });

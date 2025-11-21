@@ -162,10 +162,7 @@ const BoligPrisHeatmap: React.FC = () => {
     }
   };
 
-  const jumpTo = (code: string) => {
-    if (!code) return;
-    setSelectedCode(code);
-  };
+
 
   return (
     <div className="app-shell">
