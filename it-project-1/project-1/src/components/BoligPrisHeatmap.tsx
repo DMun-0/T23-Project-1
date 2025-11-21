@@ -129,30 +129,6 @@ const BoligPrisHeatmap: React.FC = () => {
     const { updated } = toggleFavorite(code, favorites);
     setFavorites(updated);
   };
-// Laster lagrede filtervalg fra localStorage ved første rendering
-useEffect(() => {
-  const savedMaxPrice = localStorage.getItem("filterMaxPrice");
-  if (savedMaxPrice) {
-    const num = Number(savedMaxPrice);
-    if (!isNaN(num)) setFilterMaxPrice(num);
-  }
-
-  const savedShowFavoritesOnly = localStorage.getItem("showFavoritesOnly");
-  if (savedShowFavoritesOnly) {
-    setShowFavoritesOnly(savedShowFavoritesOnly === "true");
-  }
-}, []);
-
-// Oppdaterer localStorage når filter eller visning av favoritter endres
-useEffect(() => {
-  if (filterMaxPrice !== null) {
-    localStorage.setItem("filterMaxPrice", String(filterMaxPrice));
-  } else {
-    localStorage.removeItem("filterMaxPrice");
-  }
-
-  localStorage.setItem("showFavoritesOnly", String(showFavoritesOnly));
-}, [filterMaxPrice, showFavoritesOnly]);
 
   const goPrev = () => {
     if (currentIndex > 0) {
