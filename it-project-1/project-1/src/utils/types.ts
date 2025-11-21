@@ -1,10 +1,9 @@
-// types.ts
-
-// Felles datastruktur for en region
-export interface RegionData {
-  code: string;         // Unik regionkode
-  name: string;         // Navn på regionen
-  pricePerSqm: number;  // Pris per kvadratmeter
-  isFavorite: boolean;  // Er den lagt til som favoritt?
+export interface ApiRegion {
+  code: string;
+  name: string;
+  pricePerSqm: number;
 }
 
+export interface RegionData extends ApiRegion {
+  isFavorite: boolean;
+}

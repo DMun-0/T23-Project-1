@@ -1,4 +1,4 @@
-const STORAGE_KEY = "boligpris_favorites";
+const STORAGE_KEY = 'boligpris_favorites';
 
 /**
  * Laster favoritter fra localStorage
@@ -25,7 +25,10 @@ export function saveFavorites(favorites: Set<string>) {
  * @param current Gjeldende sett med favoritter
  * @returns Oppdatert sett og om listen er tom
  */
-export function toggleFavorite(code: string, current: Set<string>): { updated: Set<string>; isEmpty: boolean } {
+export function toggleFavorite(
+  code: string,
+  current: Set<string>
+): { updated: Set<string>; isEmpty: boolean } {
   const updated = new Set(current);
   if (updated.has(code)) {
     updated.delete(code);
