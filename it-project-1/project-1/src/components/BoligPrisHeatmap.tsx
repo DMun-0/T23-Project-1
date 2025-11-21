@@ -49,7 +49,9 @@ const BoligPrisHeatmap: React.FC = () => {
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
   const [selectedCode, setSelectedCode] = useState<string | null>(null);
   const [sortAscending, setSortAscending] = useState(true);
-  const [{ maxPrice, showFavoritesOnly }, setFilters] = useState<FilterState>(loadFilterState);
+
+  const [{ maxPrice, showFavoritesOnly }, setFilters] =
+    useState<FilterState>(loadFilterState);
 
   const {
     data: apiRegions = [],
@@ -61,6 +63,7 @@ const BoligPrisHeatmap: React.FC = () => {
     queryFn: () => fetchRegionData(),
   });
 
+  // Laster favoritter
   useEffect(() => {
     setFavorites(loadFavorites());
   }, []);
@@ -84,6 +87,7 @@ const BoligPrisHeatmap: React.FC = () => {
     return sortData(filtered, sortAscending);
   }, [regions, maxPrice, showFavoritesOnly, sortAscending]);
 
+  // Oppdater valgt region etter filtrering
   useEffect(() => {
     if (!selectedCode && filteredData.length > 0) {
       setSelectedCode(filteredData[0].code);
@@ -100,18 +104,23 @@ const BoligPrisHeatmap: React.FC = () => {
   const region = currentIndex >= 0 ? filteredData[currentIndex] : null;
   const content = region ? getRegionContent(region.name) : defaultImage;
 
+  // Setter maxPrice
   const setMaxPrice = (value: number | null) => {
     setFilters((prev) => ({ ...prev, maxPrice: value }));
   };
 
-  const setShowFavoritesOnly = (value: boolean) => {
+  // Setter vis kun favoritter
+  const setShowFavoritesOnlyFn = (value: boolean) => {
     setFilters((prev) => ({ ...prev, showFavoritesOnly: value }));
   };
 
+  // ⭐ FIX: Nullstiller sortering også!
   const resetFilters = () => {
     setFilters({ maxPrice: null, showFavoritesOnly: false });
+    setSortAscending(true);       // <- Dette var det som manglet!
   };
 
+  // Oppdater localStorage når filter endres
   useEffect(() => {
     try {
       if (maxPrice !== null) {
@@ -119,9 +128,10 @@ const BoligPrisHeatmap: React.FC = () => {
       } else {
         localStorage.removeItem('filterMaxPrice');
       }
+
       localStorage.setItem('showFavoritesOnly', String(showFavoritesOnly));
     } catch {
-      // ignore storage errors
+      // Ignorer lagringsfeil
     }
   }, [maxPrice, showFavoritesOnly]);
 
@@ -155,7 +165,7 @@ const BoligPrisHeatmap: React.FC = () => {
         filterMaxPrice={maxPrice}
         setFilterMaxPrice={setMaxPrice}
         showFavoritesOnly={showFavoritesOnly}
-        setShowFavoritesOnly={setShowFavoritesOnly}
+        setShowFavoritesOnly={setShowFavoritesOnlyFn}
         onResetFilters={resetFilters}
         minPrice={minPrice}
       />
@@ -181,7 +191,9 @@ const BoligPrisHeatmap: React.FC = () => {
                 onClick={() => toggleFavoriteRegion(region.code)}
                 className="favorite-button"
                 aria-pressed={region.isFavorite}
-                aria-label={region.isFavorite ? 'Fjern fra favoritter' : 'Legg til i favoritter'}
+                aria-label={
+                  region.isFavorite ? 'Fjern fra favoritter' : 'Legg til i favoritter'
+                }
               >
                 {region.isFavorite ? '★' : '☆'}
               </button>
@@ -190,10 +202,13 @@ const BoligPrisHeatmap: React.FC = () => {
             <div className="region-card__body">
               <div className="region-card__copy">
                 <p className="price">
-                  Pris per kvm: <strong>{region.pricePerSqm.toLocaleString('nb-NO')}</strong> kr
+                  Pris per kvm:{' '}
+                  <strong>{region.pricePerSqm.toLocaleString('nb-NO')}</strong> kr
                 </p>
 
-                {content.description && <p className="description">{content.description}</p>}
+                {content.description && (
+                  <p className="description">{content.description}</p>
+                )}
               </div>
 
               <div className="image-container">
@@ -235,7 +250,9 @@ const BoligPrisHeatmap: React.FC = () => {
         <button
           className="nav-button"
           onClick={goNext}
-          disabled={currentIndex === filteredData.length - 1 || filteredData.length === 0}
+          disabled={
+            currentIndex === filteredData.length - 1 || filteredData.length === 0
+          }
         >
           Neste
         </button>
