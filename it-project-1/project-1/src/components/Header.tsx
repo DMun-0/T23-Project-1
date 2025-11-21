@@ -70,19 +70,24 @@ const Header: React.FC<HeaderProps> = ({
       </div>
 
       <div className="menu-item menu-checkbox">
-        <label className="menu-label" htmlFor="favorites-toggle">
-          Favoritter
-        </label>
-        <div className="checkbox-row">
-          <input
-            id="favorites-toggle"
-            type="checkbox"
-            checked={showFavoritesOnly}
-            onChange={(e) => setShowFavoritesOnly(e.target.checked)}
-          />
-          <span>Vis bare favoritter</span>
-        </div>
-      </div>
+  <label htmlFor="favorites-toggle" className="menu-label" style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+    <input
+      id="favorites-toggle"
+      type="checkbox"
+      checked={showFavoritesOnly}
+      onChange={(e) => setShowFavoritesOnly(e.target.checked)}
+      onKeyDown={(e) => {
+    if (e.key === 'Enter') {
+      // Toggle checkbox state på Enter
+      setShowFavoritesOnly(!showFavoritesOnly);
+      e.preventDefault(); // forhindre standard oppførsel som kan være submit eller annet
+    }
+  }}
+      style={{ cursor: 'pointer' }}
+    />
+    Vis bare favoritter
+  </label>
+</div>
 
       <button type="button" className="reset-button" onClick={onResetFilters}>
         Nullstill filter
