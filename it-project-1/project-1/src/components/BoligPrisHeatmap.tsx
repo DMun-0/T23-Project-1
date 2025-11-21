@@ -48,10 +48,10 @@ const loadFilterState = (): FilterState => {
 const BoligPrisHeatmap: React.FC = () => {
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
   const [selectedCode, setSelectedCode] = useState<string | null>(null);
-  const [sortAscending, setSortAscending] = useState(true);
-
+  const [sortAscending, setSortAscending] = useState<boolean | null>(null); // ← her
   const [{ maxPrice, showFavoritesOnly }, setFilters] =
     useState<FilterState>(loadFilterState);
+
 
   const {
     data: apiRegions = [],
@@ -84,8 +84,10 @@ const BoligPrisHeatmap: React.FC = () => {
 
   const filteredData = useMemo(() => {
     const filtered = applyFilters(regions, { maxPrice, showFavoritesOnly });
+    if (sortAscending === null) return filtered; // ingen sortering
     return sortData(filtered, sortAscending);
   }, [regions, maxPrice, showFavoritesOnly, sortAscending]);
+  
 
   // Oppdater valgt region etter filtrering
   useEffect(() => {
@@ -114,11 +116,12 @@ const BoligPrisHeatmap: React.FC = () => {
     setFilters((prev) => ({ ...prev, showFavoritesOnly: value }));
   };
 
-  // ⭐ FIX: Nullstiller sortering også!
+  // Nullstiller sortering
   const resetFilters = () => {
     setFilters({ maxPrice: null, showFavoritesOnly: false });
-    setSortAscending(true);       // <- Dette var det som manglet!
+    setSortAscending(null);
   };
+  
 
   // Oppdater localStorage når filter endres
   useEffect(() => {
@@ -134,6 +137,13 @@ const BoligPrisHeatmap: React.FC = () => {
       // Ignorer lagringsfeil
     }
   }, [maxPrice, showFavoritesOnly]);
+
+  useEffect(() => {
+    if (filteredData.length > 0) {
+      setSelectedCode(filteredData[0].code);
+    }
+  }, [sortAscending, maxPrice, showFavoritesOnly]); // kjører når noen filter/sort endres
+  
 
   const toggleFavoriteRegion = (code: string) => {
     const { updated } = toggleFavorite(code, favorites);
@@ -229,34 +239,33 @@ const BoligPrisHeatmap: React.FC = () => {
       </main>
 
       <footer className="navigation" aria-label="Navigasjon mellom regioner">
-        <button className="nav-button" onClick={goPrev} disabled={currentIndex <= 0}>
-          Forrige
-        </button>
+  <button className="nav-button" onClick={goPrev} disabled={currentIndex <= 0}>
+    Forrige
+  </button>
 
-        <select
-          className="nav-select"
-          value={selectedCode ?? ''}
-          onChange={(e) => jumpTo(e.target.value)}
-          disabled={filteredData.length === 0}
-          aria-label="Velg region"
-        >
-          {filteredData.map((r) => (
-            <option key={r.code} value={r.code}>
-              {r.name}
-            </option>
-          ))}
-        </select>
+  <select
+    className="nav-select"
+    value={selectedCode ?? ''}
+    onChange={(e) => setSelectedCode(e.target.value)}
+    disabled={filteredData.length === 0}
+    aria-label="Velg region"
+  >
+    {filteredData.map((r) => (
+      <option key={r.code} value={r.code}>
+        {r.name}
+      </option>
+    ))}
+  </select>
 
-        <button
-          className="nav-button"
-          onClick={goNext}
-          disabled={
-            currentIndex === filteredData.length - 1 || filteredData.length === 0
-          }
-        >
-          Neste
-        </button>
-      </footer>
+  <button
+    className="nav-button"
+    onClick={goNext}
+    disabled={currentIndex === filteredData.length - 1 || filteredData.length === 0}
+  >
+    Neste
+  </button>
+</footer>
+
     </div>
   );
 };

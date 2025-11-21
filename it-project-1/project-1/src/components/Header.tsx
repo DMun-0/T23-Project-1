@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 
 interface HeaderProps {
-  sortAscending: boolean;
-  setSortAscending: (val: boolean) => void;
+  sortAscending: boolean | null;
+  setSortAscending: (val: boolean | null) => void;
   filterMaxPrice: number | null;
   setFilterMaxPrice: (val: number | null) => void;
   showFavoritesOnly: boolean;
@@ -30,14 +30,19 @@ const Header: React.FC<HeaderProps> = ({
           Sortering
         </label>
         <select
-          id="sort"
-          value={sortAscending ? 'asc' : 'desc'}
-          onChange={(e) => setSortAscending(e.target.value === 'asc')}
-          className="menu-select"
-        >
-          <option value="asc">Lavest pris først</option>
-          <option value="desc">Høyest pris først</option>
-        </select>
+  id="sort"
+  value={sortAscending === null ? 'none' : sortAscending ? 'asc' : 'desc'}
+  onChange={(e) => {
+    if (e.target.value === 'none') setSortAscending(null);
+    else setSortAscending(e.target.value === 'asc');
+  }}
+  className="menu-select"
+>
+  <option value="none">Ingen sortering</option>
+  <option value="asc">Lavest pris først</option>
+  <option value="desc">Høyest pris først</option>
+</select>
+
       </div>
 
       <div className="menu-item">
